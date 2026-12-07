@@ -140,13 +140,3 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-
-// --- TEMPORARY DB MIGRATION ROUTE (Baad mein delete kar dein) ---
-Route::get('/run-db-fix', function () {
-    try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        return 'Database updated successfully!<br><pre>' . \Illuminate\Support\Facades\Artisan::output() . '</pre>';
-    } catch (\Throwable $e) {
-        return 'Error: ' . $e->getMessage();
-    }
-});
