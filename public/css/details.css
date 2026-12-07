@@ -1,0 +1,147 @@
+
+.det-hero-card {
+    background: linear-gradient(135deg, #0F294A 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 10px 26px rgba(15, 41, 74, 0.14);
+}
+
+.det-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.det-avatar-xl {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.32);
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.det-hero-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.det-hero-sub {
+    font-size: 13px;
+    color: #DBEAFE;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.det-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.03);
+}
+
+.det-kpi-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748B;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.det-kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F294A;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.det-kpi-foot {
+    font-size: 11.5px;
+    color: #2563EB;
+    font-weight: 600;
+}
+
+/* Session Attendance Strip */
+.det-session-strip {
+    background: #FFFFFF;
+    border: 1px solid #DBEAFE;
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.det-session-item {
+    border-right: 1px solid #F1F5F9;
+    padding-right: 12px;
+}
+
+.det-session-item:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.det-session-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748B;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.det-session-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F294A;
+}
+
+@media (max-width: 991px) {
+    .det-session-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .det-session-item:nth-child(2) {
+        border-right: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .det-session-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .det-session-item {
+        border-right: none;
+        border-bottom: 1px solid #F1F5F9;
+        padding-bottom: 10px;
+    }
+
+    .det-session-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}

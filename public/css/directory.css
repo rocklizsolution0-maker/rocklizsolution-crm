@@ -1,0 +1,171 @@
+
+.dir-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.dir-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.dir-card:hover {
+    transform: translateY(-2px);
+    border-color: #BFDBFE;
+    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.08);
+}
+
+.dir-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.dir-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dir-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563EB 0%, #0F294A 100%);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dir-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F294A;
+    display: block;
+}
+
+.dir-role {
+    font-size: 11.5px;
+    color: #64748B;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Online / Last Logout Status Pills */
+.status-pill-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.status-pill-offline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Session Timer Strip */
+.dir-session-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dir-session-label {
+    font-size: 11px;
+    color: #64748B;
+    font-weight: 600;
+    display: block;
+}
+
+.dir-session-timer {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F294A;
+    font-variant-numeric: tabular-nums;
+}
+
+.dir-logout-ago {
+    font-size: 11px;
+    color: #2563EB;
+    font-weight: 600;
+    text-align: right;
+}
+
+.dir-meta-list {
+    font-size: 12.5px;
+    color: #475569;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dir-meta-list i {
+    width: 16px;
+    color: #2563EB;
+}
+
+.dir-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+}
+
+@media (max-width: 1100px) {
+    .dir-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .dir-grid {
+        grid-template-columns: 1fr;
+    }
+}

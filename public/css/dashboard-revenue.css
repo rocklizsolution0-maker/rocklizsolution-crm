@@ -1,0 +1,211 @@
+/* Rockliz CRM - Revenue Overview & Modern Area Graph CSS */
+
+.rev-shell {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(22, 43, 77, 0.04);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.rev-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.rev-eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #64748B;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.rev-heading {
+    font-size: 19px;
+    font-weight: 800;
+    color: #162B4D;
+    margin: 0 0 3px 0;
+}
+
+.rev-subtext {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.rev-actions-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Custom CSS Toggle Switcher */
+.rev-toggle-group {
+    display: inline-flex;
+    align-items: center;
+    background: #EEF2F6;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    gap: 4px;
+}
+
+.rev-pill {
+    padding: 6px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #475569;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rev-pill:hover {
+    color: #162B4D;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.rev-pill.active-navy {
+    background: #162B4D;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(22, 43, 77, 0.2);
+}
+
+.rev-pill.active-green {
+    background: #059669;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+}
+
+.rev-record-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #162B4D;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.rev-record-btn:hover {
+    background: #162B4D;
+    color: #FFFFFF;
+    border-color: #162B4D;
+}
+
+/* Big Revenue Metric & Status Badges */
+.rev-figure-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.rev-big-amount {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
+}
+
+.rev-chip {
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.rev-chip-collected {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.rev-chip-pending {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+/* Split Breakdown Strip when Combined View is Active */
+.rev-split-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.rev-split-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rev-split-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rev-dot-web {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #162B4D;
+    display: inline-block;
+}
+
+.rev-dot-dm {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10B981;
+    display: inline-block;
+}
+
+.rev-split-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1E293B;
+}
+
+/* Graph Canvas Wrapper */
+.rev-canvas-wrap {
+    background: #FFFFFF;
+    border: 1px solid #EEF2F6;
+    border-radius: 14px;
+    padding: 14px 14px 8px 14px;
+    position: relative;
+}
+
+@media (max-width: 576px) {
+    .rev-split-strip {
+        grid-template-columns: 1fr;
+    }
+    .rev-big-amount {
+        font-size: 26px;
+    }
+}

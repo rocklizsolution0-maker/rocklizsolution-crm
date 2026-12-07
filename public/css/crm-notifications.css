@@ -1,0 +1,243 @@
+/* Rockliz CRM - Pure Custom CSS Notification Dropdown */
+
+.rk-notif-wrapper {
+    position: relative;
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+}
+
+.rk-notif-trigger {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #162B4D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.rk-notif-trigger:hover {
+    background-color: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #2563EB;
+}
+
+.rk-notif-trigger i {
+    font-size: 16px;
+}
+
+.rk-notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: #DC2626;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+}
+
+/* Dropdown Panel (Pure CSS + JS Toggle) */
+.rk-notif-panel {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 350px;
+    max-width: 92vw;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+    z-index: 2000;
+    overflow: hidden;
+    display: none;
+    animation: rkNotifFade 0.18s ease-out;
+}
+
+.rk-notif-panel.is-open {
+    display: block;
+}
+
+@keyframes rkNotifFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rk-notif-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.rk-notif-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rk-notif-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #162B4D;
+}
+
+.rk-notif-pill {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.rk-notif-mark-btn {
+    background: none;
+    border: none;
+    color: #2563EB;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+}
+
+.rk-notif-mark-btn:hover {
+    color: #162B4D;
+    text-decoration: underline;
+}
+
+.rk-notif-list {
+    max-height: 330px;
+    overflow-y: auto;
+}
+
+.rk-notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    text-decoration: none;
+    background-color: #FFFFFF;
+    transition: background-color 0.15s ease;
+}
+
+.rk-notif-item:hover {
+    background-color: #F8FAFC;
+}
+
+.rk-notif-item.unread {
+    background-color: #EFF6FF;
+}
+
+.rk-notif-item.unread:hover {
+    background-color: #E0F2FE;
+}
+
+.rk-notif-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.rk-icon-blue {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.rk-icon-green {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.rk-icon-amber {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.rk-notif-body {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.rk-notif-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+
+.rk-notif-item-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.rk-unread-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #2563EB;
+    flex-shrink: 0;
+}
+
+.rk-notif-msg {
+    font-size: 11.5px;
+    color: #475569;
+    line-height: 1.4;
+    margin: 0 0 4px 0;
+}
+
+.rk-notif-time {
+    font-size: 10.5px;
+    color: #94A3B8;
+    display: block;
+}
+
+.rk-notif-empty {
+    padding: 32px 16px;
+    text-align: center;
+    color: #64748B;
+}
+
+.rk-notif-empty i {
+    font-size: 22px;
+    color: #94A3B8;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.rk-notif-empty p {
+    font-size: 12.5px;
+    margin: 0;
+}
