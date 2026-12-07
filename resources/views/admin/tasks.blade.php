@@ -7,12 +7,16 @@
 @php
     $isMarketing = ($workspace ?? session('active_workspace', 'web_dev')) === 'digital_marketing';
     $isAdmin = auth()->user()->role === 'admin';
+    $projectList = ($projects && $projects->count() > 0)
+        ? $projects
+        : \App\Models\Project::latest()->get();
 @endphp
 
 @section('content')
     <div class="rk-page-head">
         <div>
-            <h2 class="rk-title">{{ $isMarketing ? 'Digital Marketing Tasks & Submissions' : 'Tasks & Work Submission' }}</h2>
+            <h2 class="rk-title">{{ $isMarketing ? 'Digital Marketing Tasks & Submissions' : 'Tasks & Work Submission' }}
+            </h2>
             <p class="rk-subtitle">
                 {{ $isAdmin ? 'Track live task status (Pending, In Progress, Completed) and review submitted work.' : 'Manage your assigned tasks, log hours, and submit completed work to Admin.' }}
             </p>
@@ -132,10 +136,12 @@
                             </td>
                             <td style="text-align: right;">
                                 <div class="task-actions-wrap">
-                                    <a href="{{ route('tasks.show', $task->id) }}" class="rk-btn-light" title="View Full Details">
+                                    <a href="{{ route('tasks.show', $task->id) }}" class="rk-btn-light"
+                                        title="View Full Details">
                                         <i class="fa-solid fa-eye"></i>
                                     </a>
-                                    <button type="button" class="rk-btn-outline" data-bs-toggle="modal" data-bs-target="#submitTaskModal{{ $task->id }}">
+                                    <button type="button" class="rk-btn-outline" data-bs-toggle="modal"
+                                        data-bs-target="#submitTaskModal{{ $task->id }}">
                                         <i class="fa-solid fa-paper-plane"></i> Submit
                                     </button>
                                 </div>
@@ -168,25 +174,31 @@
                             <div>
                                 <label class="form-label">Update Status</label>
                                 <select name="status" class="form-select" required>
-                                    <option value="In Progress" {{ $task->status === 'In Progress' ? 'selected' : '' }}>In Progress</option>
-                                    <option value="In Review" {{ $task->status === 'In Review' ? 'selected' : '' }}>In Review</option>
-                                    <option value="Completed" {{ $task->status === 'Completed' ? 'selected' : '' }}>Completed</option>
+                                    <option value="In Progress" {{ $task->status === 'In Progress' ? 'selected' : '' }}>In
+                                        Progress</option>
+                                    <option value="In Review" {{ $task->status === 'In Review' ? 'selected' : '' }}>In Review
+                                    </option>
+                                    <option value="Completed" {{ $task->status === 'Completed' ? 'selected' : '' }}>Completed
+                                    </option>
                                 </select>
                             </div>
                             <div>
                                 <label class="form-label">Total Logged Hours</label>
-                                <input type="number" step="0.5" min="0" name="logged_hours" value="{{ $task->logged_hours }}" class="form-control" required>
+                                <input type="number" step="0.5" min="0" name="logged_hours" value="{{ $task->logged_hours }}"
+                                    class="form-control" required>
                             </div>
                         </div>
 
                         <div style="margin-bottom: 14px;">
                             <label class="form-label">Work Link / Live URL / Report Link (Optional)</label>
-                            <input type="url" name="submission_link" value="{{ $task->submission_link }}" class="form-control" placeholder="https://...">
+                            <input type="url" name="submission_link" value="{{ $task->submission_link }}" class="form-control"
+                                placeholder="https://...">
                         </div>
 
                         <div>
                             <label class="form-label">Work Completion Notes (Notifies Admin)</label>
-                            <textarea name="submission_note" class="form-control" rows="3" required placeholder="Write summary of completed work...">{{ $task->submission_note }}</textarea>
+                            <textarea name="submission_note" class="form-control" rows="3" required
+                                placeholder="Write summary of completed work...">{{ $task->submission_note }}</textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -211,14 +223,16 @@
                     <div class="modal-body">
                         <div style="margin-bottom: 14px;">
                             <label class="form-label">Task Title</label>
-                            <input type="text" name="title" class="form-control" placeholder="e.g. Build Razorpay Checkout API" required>
+                            <input type="text" name="title" class="form-control" placeholder="e.g. Build Razorpay Checkout API"
+                                required>
                         </div>
 
                         <div class="rk-grid-2" style="margin-bottom: 14px;">
                             <div>
                                 <label class="form-label">Select {{ $isMarketing ? 'Campaign' : 'Project' }}</label>
                                 <select name="project_id" class="form-select" required>
-                                    @foreach($projects as $proj)
+                                    <option value="">-- Select {{ $isMarketing ? 'Campaign' : 'Project' }} --</option>
+                                    @foreach($projectList as $proj)
                                         <option value="{{ $proj->id }}">{{ $proj->title }}</option>
                                     @endforeach
                                 </select>
@@ -227,7 +241,8 @@
                                 <label class="form-label">Assign To</label>
                                 <select name="assigned_to" class="form-select" required>
                                     @foreach($employees as $emp)
-                                        <option value="{{ $emp->id }}">{{ $emp->name }} ({{ ucfirst(str_replace('_', ' ', $emp->role)) }})</option>
+                                        <option value="{{ $emp->id }}">{{ $emp->name }}
+                                            ({{ ucfirst(str_replace('_', ' ', $emp->role)) }})</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -237,7 +252,7 @@
                             <div>
                                 <label class="form-label">Work Type</label>
                                 <input type="text" name="work_type" class="form-control"
-                                       placeholder="{{ $isMarketing ? 'SEO / Meta Ads' : 'Backend / UI' }}" required>
+                                    placeholder="{{ $isMarketing ? 'SEO / Meta Ads' : 'Backend / UI' }}" required>
                             </div>
                             <div>
                                 <label class="form-label">Priority</label>
@@ -249,7 +264,8 @@
                             </div>
                             <div>
                                 <label class="form-label">Est. Hours</label>
-                                <input type="number" step="0.5" min="0.5" name="estimated_hours" value="4" class="form-control" required>
+                                <input type="number" step="0.5" min="0.5" name="estimated_hours" value="4" class="form-control"
+                                    required>
                             </div>
                         </div>
 
@@ -260,7 +276,8 @@
 
                         <div>
                             <label class="form-label">Task Instructions</label>
-                            <textarea name="description" class="form-control" rows="3" placeholder="Detailed scope or requirements..."></textarea>
+                            <textarea name="description" class="form-control" rows="3"
+                                placeholder="Detailed scope or requirements..."></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
