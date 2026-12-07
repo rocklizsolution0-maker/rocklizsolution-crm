@@ -16,7 +16,8 @@ use App\Http\Controllers\AttendanceController;
 use App\Models\CrmNotification;
 
 
-Route::get('/', function () { return view('welcome'); });
+Route::get('/', function () {
+    return view('welcome'); });
 
 
 // Redirect root to login
@@ -137,4 +138,15 @@ Route::middleware('auth')->group(function () {
         Route::patch('/payments/{payment}/mark-paid', [PaymentController::class, 'markPaid'])->name('payments.markPaid');
         Route::delete('/payments/{payment}', [PaymentController::class, 'destroy'])->name('payments.destroy');
     });
+});
+
+
+// --- TEMPORARY DB MIGRATION ROUTE (Baad mein delete kar dein) ---
+Route::get('/run-db-fix', function () {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        return 'Database updated successfully!<br><pre>' . \Illuminate\Support\Facades\Artisan::output() . '</pre>';
+    } catch (\Throwable $e) {
+        return 'Error: ' . $e->getMessage();
+    }
 });
