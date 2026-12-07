@@ -151,12 +151,14 @@
                             </td>
                             <td style="text-align: right;">
                                 <div style="display: inline-flex; align-items: center; gap: 6px;">
-                                    <a href="{{ route('payments.invoice', $pay->id) }}" class="rk-btn-outline" title="View Invoice">
+                                    <a href="{{ route('payments.invoice', $pay->id) }}" class="rk-btn-outline"
+                                        title="View Invoice">
                                         <i class="fa-solid fa-file-invoice"></i> Invoice
                                     </a>
 
                                     @if($pay->status !== 'Paid')
-                                        <form action="{{ route('payments.markPaid', $pay->id) }}" method="POST" style="display: inline;">
+                                        <form action="{{ route('payments.markPaid', $pay->id) }}" method="POST"
+                                            style="display: inline;">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="btn-navy" style="padding: 6px 11px; font-size: 12px;">
@@ -165,7 +167,8 @@
                                         </form>
                                     @endif
 
-                                    <form action="{{ route('payments.destroy', $pay->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Delete this invoice?');">
+                                    <form action="{{ route('payments.destroy', $pay->id) }}" method="POST"
+                                        style="display: inline;" onsubmit="return confirm('Delete this invoice?');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="rk-btn-danger">
@@ -201,14 +204,16 @@
                         <label class="form-label">Select Project / Campaign</label>
                         <select name="project_id" class="form-select" required>
                             @foreach($projects as $proj)
-                                <option value="{{ $proj->id }}">{{ $proj->title }} ({{ $proj->client->name ?? 'Client' }})</option>
+                                <option value="{{ $proj->id }}">{{ $proj->title }} ({{ $proj->client->name ?? 'Client' }})
+                                </option>
                             @endforeach
                         </select>
                     </div>
 
                     <div style="margin-bottom: 14px;">
                         <label class="form-label">Milestone Title</label>
-                        <input type="text" name="milestone_title" class="form-control" placeholder="e.g. 50% Advance / Final Delivery" required>
+                        <input type="text" name="milestone_title" class="form-control"
+                            placeholder="e.g. 50% Advance / Final Delivery" required>
                     </div>
 
                     <div class="rk-grid-2" style="margin-bottom: 14px;">
@@ -217,8 +222,29 @@
                             <input type="number" step="0.01" min="1" name="amount" class="form-control" required>
                         </div>
                         <div>
+                            <label class="form-label">GST Type</label>
+                            <select name="gst_type" class="form-select" required>
+                                <option value="inclusive">Inclusive of GST (18%)</option>
+                                <option value="exclusive">Exclusive of GST (+18%)</option>
+                                <option value="none">No GST (0%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rk-grid-2" style="margin-bottom: 14px;">
+                        <div>
                             <label class="form-label">GST % (Optional)</label>
                             <input type="number" step="0.01" min="0" name="gst_rate" value="18" class="form-control">
+                        </div>
+                        <div>
+                            <label class="form-label">Payment Mode</label>
+                            <select name="payment_mode" class="form-select" required>
+                                <option value="UPI">UPI</option>
+                                <option value="Bank Transfer">Bank Transfer (NEFT/IMPS)</option>
+                                <option value="Razorpay">Razorpay / Online</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Cheque">Cheque</option>
+                            </select>
                         </div>
                     </div>
 
