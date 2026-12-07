@@ -15,6 +15,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AttendanceController;
 use App\Models\CrmNotification;
 
+
+Route::get('/', function () { return view('welcome'); });
+
+
 // Redirect root to login
 Route::get('/', function () {
     return redirect()->route('login');
