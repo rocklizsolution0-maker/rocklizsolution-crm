@@ -52,6 +52,10 @@ class Project extends Model
 
     public function getPaidAmountAttribute()
     {
+        if ($this->relationLoaded('payments')) {
+            return $this->payments->where('status', 'Paid')->sum('total_amount');
+        }
+
         return $this->payments()->where('status', 'Paid')->sum('total_amount');
     }
 

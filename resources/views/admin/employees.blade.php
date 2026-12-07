@@ -137,7 +137,7 @@
                         <div><i class="fa-solid fa-phone"></i> {{ $emp->phone ?: 'Not provided' }}</div>
                         <div><i class="fa-solid fa-briefcase"></i>
                             {{ $emp->assigned_projects_count ?? $emp->assignedProjects()->count() }} Projects •
-                            {{ $emp->tasks_count ?? $emp->tasks()->count() }} Tasks</div>
+                            {{ $emp->assigned_tasks_count ?? 0 }} Tasks</div>
                     </div>
                 </div>
 

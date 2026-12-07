@@ -75,20 +75,14 @@ class DashboardController extends Controller
         $dmMonthlyRevenue = array_fill(0, 12, 0);
 
         if ($isAdmin) {
-            $paymentsQuery = Payment::with('project')
-                ->whereYear('paid_date', $selectedYear);
-
-            if ($selectedMonth !== 'all') {
-                $paymentsQuery->whereMonth('paid_date', (int) $selectedMonth);
-            }
-
             $allYearPayments = Payment::with('project')
                 ->where('status', 'Paid')
                 ->whereYear('paid_date', $selectedYear)
                 ->get();
 
             foreach ($allYearPayments as $pay) {
-                $mIndex = ((int) \Carbon\Carbon::parse($pay->paid_date)->month) - 1;
+                $paidMonth = (int) \Carbon\Carbon::parse($pay->paid_date)->month;
+                $mIndex = $paidMonth - 1;
                 $ws = $pay->project->workspace ?? 'web_dev';
 
                 if ($ws === 'digital_marketing') {
@@ -100,16 +94,13 @@ class DashboardController extends Controller
                 if ($revenueScope === 'all' || $ws === $workspace) {
                     $monthlyRevenue[$mIndex] += (float) $pay->total_amount;
                 }
-            }
 
-            // Filtered totals for selected month/year
-            $filteredPaid = (clone $paymentsQuery)->where('status', 'Paid')->get();
-            foreach ($filteredPaid as $p) {
-                $ws = $p->project->workspace ?? 'web_dev';
-                if ($ws === 'digital_marketing') {
-                    $dmRevenue += (float) $p->total_amount;
-                } else {
-                    $webDevRevenue += (float) $p->total_amount;
+                if ($selectedMonth === 'all' || $paidMonth === (int) $selectedMonth) {
+                    if ($ws === 'digital_marketing') {
+                        $dmRevenue += (float) $pay->total_amount;
+                    } else {
+                        $webDevRevenue += (float) $pay->total_amount;
+                    }
                 }
             }
 
@@ -118,13 +109,17 @@ class DashboardController extends Controller
                 : ($workspace === 'digital_marketing' ? $dmRevenue : $webDevRevenue);
 
             // Pending balance calculation
-            $scopedProjects = $revenueScope === 'all'
-                ? Project::all()
-                : Project::where('workspace', $workspace)->get();
+            $scopedProjectsQuery = $revenueScope === 'all'
+                ? Project::query()
+                : Project::where('workspace', $workspace);
 
-            $pendingRevenue = $scopedProjects->sum(function ($proj) {
-                return max(0, $proj->budget - $proj->paid_amount);
-            });
+            $pendingRevenue = $scopedProjectsQuery
+                ->select('id', 'budget')
+                ->withSum(['payments as paid_sum' => fn($q) => $q->where('status', 'Paid')], 'total_amount')
+                ->get()
+                ->sum(function ($proj) {
+                    return max(0, (float) $proj->budget - (float) ($proj->paid_sum ?? 0));
+                });
         }
 
         // 3. Task Overview Stats
@@ -136,10 +131,15 @@ class DashboardController extends Controller
             $tasksBase->where('assigned_to', $user->id);
         }
 
-        $tasksTotal = (clone $tasksBase)->count();
-        $tasksCompleted = (clone $tasksBase)->where('status', 'Completed')->count();
-        $tasksProgress = (clone $tasksBase)->where('status', 'In Progress')->count();
-        $tasksPending = (clone $tasksBase)->where('status', 'Pending')->count();
+        $taskStatusCounts = (clone $tasksBase)
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
+        $tasksTotal = (int) $taskStatusCounts->sum();
+        $tasksCompleted = (int) ($taskStatusCounts['Completed'] ?? 0);
+        $tasksProgress = (int) ($taskStatusCounts['In Progress'] ?? 0);
+        $tasksPending = (int) ($taskStatusCounts['Pending'] ?? 0);
         $completionRate = $tasksTotal > 0 ? round(($tasksCompleted / $tasksTotal) * 100) : 0;
 
         // 4. Recent Projects & Recent Tasks Lists

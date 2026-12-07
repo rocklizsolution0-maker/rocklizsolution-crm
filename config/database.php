@@ -34,7 +34,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? [
+            'options' => (extension_loaded('pdo_mysql') && !in_array(env('DB_HOST', '127.0.0.1'), ['127.0.0.1', 'localhost'], true)) ? [
                 PDO::MYSQL_ATTR_SSL_CA => base_path('storage/isrgrootx1.pem'),
                 PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
             ] : [],
@@ -55,7 +55,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? [
+            'options' => (extension_loaded('pdo_mysql') && !in_array(env('DB_HOST', '127.0.0.1'), ['127.0.0.1', 'localhost'], true)) ? [
                 PDO::MYSQL_ATTR_SSL_CA => base_path('storage/isrgrootx1.pem'),
                 PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
             ] : [],

@@ -49,14 +49,13 @@
             <div class="topbar-right">
                 @php
                     try {
-                        $hasNotifTable = \Illuminate\Support\Facades\Schema::hasTable('crm_notifications')
-                            && class_exists(\App\Models\CrmNotification::class);
-                        $myNotifications = $hasNotifTable
-                            ? \App\Models\CrmNotification::where('user_id', auth()->id())->latest()->take(10)->get()
-                            : collect();
-                        $unreadNotifCount = $hasNotifTable
-                            ? \App\Models\CrmNotification::where('user_id', auth()->id())->where('is_read', false)->count()
-                            : 0;
+                        $myNotifications = \App\Models\CrmNotification::where('user_id', auth()->id())
+                            ->latest()
+                            ->take(10)
+                            ->get();
+                        $unreadNotifCount = \App\Models\CrmNotification::where('user_id', auth()->id())
+                            ->where('is_read', false)
+                            ->count();
                     } catch (\Throwable $e) {
                         $myNotifications = collect();
                         $unreadNotifCount = 0;
@@ -301,6 +300,7 @@
                 }
 
                 setInterval(function () {
+                    if (document.hidden) return;
                     fetch("{{ route('notifications.poll') }}")
                         .then(res => res.json())
                         .then(data => {
@@ -337,12 +337,11 @@
                             }
                         })
                         .catch(() => { });
-                }, 15000);
+                }, 60000);
             });
         })();
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     @stack('scripts')
 </body>
 
