@@ -30,6 +30,12 @@ class Project extends Model
         ];
     }
 
+    // Agar kahin Blade mein $project->name likha ho to automatically title dikhayega
+    public function getNameAttribute()
+    {
+        return $this->title;
+    }
+
     public function client()
     {
         return $this->belongsTo(Client::class);
